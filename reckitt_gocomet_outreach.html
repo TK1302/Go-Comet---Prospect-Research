@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reckitt × GoComet — Outreach Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #1a2030;
+    --border: #242d42;
+    --text: #e8eaf2;
+    --muted: #6b7694;
+    --accent: #3d7fff;
+    --accent2: #00c98e;
+
+    /* Region color coding */
+    --green: #00c98e;     /* Easy - US/Canada/India/ANZ/Singapore/Brazil */
+    --yellow: #f5c542;    /* Moderate - Europe/Netherlands/France/Spain */
+    --red: #e05555;       /* Hard - UK cold calls / China / Japan / Germany */
+    --purple: #9b59ff;    /* C-Suite - final targets */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #0d1425 0%, #131c35 60%, #0e1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(61,127,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 100%, rgba(0,201,142,0.05) 0%, transparent 50%);
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff 40%, #3d7fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header-sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 600px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .meta-pill strong { color: var(--text); }
+
+  /* ── Nav Tabs ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0 48px;
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── Content ── */
+  .content { padding: 40px 48px; max-width: 1400px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot.green { background: var(--green); }
+  .dot.yellow { background: var(--yellow); }
+  .dot.red { background: var(--red); }
+  .dot.purple { background: var(--purple); }
+
+  /* ── Section heading ── */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  /* ── Contact grid ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .contact-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+  .contact-card.green::before { background: var(--green); }
+  .contact-card.yellow::before { background: var(--yellow); }
+  .contact-card.red::before { background: var(--red); }
+  .contact-card.purple::before { background: var(--purple); }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .card-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .card-badge {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .badge-green { background: rgba(0,201,142,0.15); color: var(--green); }
+  .badge-yellow { background: rgba(245,197,66,0.15); color: var(--yellow); }
+  .badge-red { background: rgba(224,85,85,0.15); color: var(--red); }
+  .badge-purple { background: rgba(155,89,255,0.15); color: var(--purple); }
+
+  .card-role {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .card-location {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .card-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-pitch {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding: 8px 10px;
+    background: rgba(61,127,255,0.06);
+    border-radius: 6px;
+    border-left: 2px solid rgba(61,127,255,0.3);
+  }
+  .card-pitch strong { color: var(--accent); }
+
+  /* ── Priority badge ── */
+  .priority-ring {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .p1 { background: rgba(0,201,142,0.2); color: var(--green); }
+  .p2 { background: rgba(245,197,66,0.15); color: var(--yellow); }
+  .p3 { background: rgba(100,120,180,0.2); color: #8899cc; }
+
+  /* ── Org chart ── */
+  .org-chart {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    overflow-x: auto;
+  }
+  .org-level {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .org-connector {
+    text-align: center;
+    color: var(--border);
+    font-size: 18px;
+    margin-bottom: 4px;
+    letter-spacing: 24px;
+  }
+  .org-node {
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+    min-width: 160px;
+    max-width: 220px;
+    border: 1px solid;
+    position: relative;
+  }
+  .org-node.purple-node {
+    background: rgba(155,89,255,0.08);
+    border-color: rgba(155,89,255,0.35);
+  }
+  .org-node.green-node {
+    background: rgba(0,201,142,0.07);
+    border-color: rgba(0,201,142,0.3);
+  }
+  .org-node.yellow-node {
+    background: rgba(245,197,66,0.07);
+    border-color: rgba(245,197,66,0.3);
+  }
+  .org-node.red-node {
+    background: rgba(224,85,85,0.07);
+    border-color: rgba(224,85,85,0.25);
+  }
+  .org-node .node-title {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .org-node.purple-node .node-title { color: #c4a4ff; }
+  .org-node.green-node .node-title { color: var(--green); }
+  .org-node.yellow-node .node-title { color: var(--yellow); }
+  .org-node.red-node .node-title { color: #ff8080; }
+  .org-node .node-name {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .org-node .node-sub {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .org-level-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  /* ── Strategy section ── */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .strategy-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .strategy-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .strategy-card .icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .strategy-card p, .strategy-card li {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .strategy-card ul { padding-left: 16px; }
+  .strategy-card li { margin-bottom: 4px; }
+  .highlight { color: var(--accent2); font-weight: 500; }
+
+  .pitch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .pitch-table th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-weight: 500;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pitch-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .pitch-table tr:last-child td { border-bottom: none; }
+  .pitch-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ── Filters ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active-filter { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* scroll */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .seq-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .seq-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .seq-content h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .seq-content p { font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 768px) {
+    header { padding: 28px 20px; }
+    header h1 { font-size: 36px; }
+    .tabs { padding: 0 16px; }
+    .content { padding: 24px 16px; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-tag">// GoComet Sales Intelligence · May 2026</div>
+    <h1>Reckitt × GoComet<br>Outreach Playbook</h1>
+    <p class="header-sub">Bottom-up account strategy for Reckitt's global supply chain &amp; procurement organization. Prioritized by outreach ease, region accessibility, and decision-making power.</p>
+    <div class="header-meta">
+      <div class="meta-pill"><strong>~70+</strong> contacts mapped</div>
+      <div class="meta-pill"><strong>4</strong> outreach tiers</div>
+      <div class="meta-pill"><strong>Key hook:</strong> Fuel for Growth + SAP rollout + logistics digitization</div>
+      <div class="meta-pill"><strong>Chief Supply Officer:</strong> Harald Emberger (Jul 2024)</div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('contacts')">📋 Contact List</div>
+  <div class="tab" onclick="showTab('orgchart')">🗂 Org Chart</div>
+  <div class="tab" onclick="showTab('strategy')">🎯 Strategy &amp; Pitch</div>
+  <div class="tab" onclick="showTab('sequence')">📅 Outreach Sequence</div>
+</div>
+
+<!-- ═══ TAB: CONTACTS ═══ -->
+<div class="content section active" id="contacts">
+
+  <div class="legend">
+    <div class="legend-item"><div class="dot green"></div> <strong>🟢 EASY REACH</strong> – US, Canada, India, ANZ, Singapore, Brazil, UAE, South Africa</div>
+    <div class="legend-item"><div class="dot yellow"></div> <strong>🟡 MODERATE</strong> – Netherlands, France, Belgium, Spain, Italy, LATAM (non-Brazil)</div>
+    <div class="legend-item"><div class="dot red"></div> <strong>🔴 HARD / AVOID</strong> – UK (cold calls land poorly), China, Japan, Turkey, Germany, Pakistan</div>
+    <div class="legend-item"><div class="dot purple"></div> <strong>🟣 C-SUITE</strong> – Final targets after intel gathered; do NOT cold outreach</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active-filter" onclick="filterCards('all', this)">All Contacts</button>
+    <button class="filter-btn" onclick="filterCards('green', this)">🟢 Easy Reach</button>
+    <button class="filter-btn" onclick="filterCards('yellow', this)">🟡 Moderate</button>
+    <button class="filter-btn" onclick="filterCards('red', this)">🔴 Hard/Avoid</button>
+    <button class="filter-btn" onclick="filterCards('purple', this)">🟣 C-Suite</button>
+    <button class="filter-btn" onclick="filterCards('p1', this)">⭐ Priority 1</button>
+  </div>
+
+  <div class="section-title">Full Contact Directory</div>
+  <div class="section-desc">Sorted by outreach priority. GoComet pitch angle included per contact. P1 = outreach now, P2 = after intel, P3 = low priority / reference only.</div>
+
+  <div class="contact-grid" id="contactGrid">
+
+    <!-- ── PRIORITY 1: EASY REACH (US/India/ANZ/Singapore) ── -->
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Leighanne Eide</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">VP Supply Chain, North America · Reckitt</div>
+      <div class="card-location">📍 Annandale, NJ, USA · 1yr 5mo in role · 5yr 7mo in company</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections</span>
+        <span>1 recent post</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> NA supply chain transformation + Wilson NC factory buildout. GoComet's freight procurement automation + OTIF visibility directly supports her "consumer-centric supply" mandate. She posts → warm engage first.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Matthew Addona</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">VP Supply Chain, NA · Reckitt</div>
+      <div class="card-location">📍 New Brunswick, NJ, USA · 1yr 5mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> NA freight visibility + procurement savings. Reckitt is localizing US supply chain — they need visibility tools for domestic + import lanes. GoComet RFQ automation = direct fit.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Brian James</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Director of Logistics Operations · Reckitt</div>
+      <div class="card-location">📍 Jefferson, GA, USA · 1yr 2mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Warehouse + international logistics ops. GoTrack's multimodal visibility + detention/demurrage reduction = direct pain point for a logistics operations director.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Vir Outama</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Director Customer Supply Chain · Reckitt</div>
+      <div class="card-location">📍 New York City Metro, USA · 1yr 5mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Customer service levels / OTIF. GoComet's predictive ETA + carrier performance scoring directly impacts customer OTIF scores. Great entry-level champion.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Elizabeth Kassem</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Head of Procurement – North America · Reckitt</div>
+      <div class="card-location">📍 New York City Metro, USA · 7mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> New in role = fresh mandate, open to new vendors. Strategic procurement exec → pitch GoProcure for freight RFQ automation. Reckitt is pushing procurement digitization in 2026.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Paulo Eleuterio</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Head of Procurement Indirect Americas · Reckitt</div>
+      <div class="card-location">📍 Jersey City, NJ, USA · 5yr 3mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>3rd degree</span>
+        <span>Long-tenured = budget authority</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Indirect procurement for all BUs across Americas. GoComet's freight procurement automation + invoice reconciliation (GoInvoice) → pitch on savings vs manual processes.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Sayantan Das</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Head of Procurement / Director, South Asia · Reckitt</div>
+      <div class="card-location">📍 Gurgaon, India · 5yr 1mo in role · 28yr in company</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> South Asia = high GoComet penetration market. Long tenure = deep influence. India-specific freight visibility + cross-border tracking. GoComet is India-born → credibility.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Divesh Makhan</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Regional SC Director/VP – Africa · Reckitt</div>
+      <div class="card-location">📍 Johannesburg, South Africa · 1yr 5mo in role · 12yr 6mo in company</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>6 mutual connections · 2 recent posts</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> 6 mutual connections = warm intro possible. Posts actively. E2E supply chain Africa = complex multi-modal. GoComet visibility + carrier performance across unreliable corridors.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Nicholas de Bouillane</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Regional SC Director ANZ · Reckitt</div>
+      <div class="card-location">📍 NSW, Australia · 2yr 5mo in role · 15yr 10mo in company</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree · Premium</span>
+        <span>3 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> ANZ SC Director with 15+ years. Responsible for sea freight from Asia. GoComet container tracking + port congestion tool = direct pain relief. Australia is English-speaking + responsive.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Kevin Han</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Head of Procurement, Greater China &amp; North Asia · Reckitt</div>
+      <div class="card-location">📍 Singapore (Based) · 1yr 1mo in role · 14yr 7mo in company</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections · Active (36 min ago)</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Based in Singapore = English-speaking, accessible. Manages Greater China procurement from SG. Active on LinkedIn. GoComet's APAC freight lanes + China export visibility = strong fit.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Ruben Desai</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">SC Director, eCommerce · Reckitt</div>
+      <div class="card-location">📍 New York City Metro, USA · 7yr in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree · Premium</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> eCommerce SC = speed + last-mile visibility obsession. GoComet's real-time tracking + OTIF analytics = perfect fit for eComm demands. 7 years = influential decision-maker.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Tracy Leatherman</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Head of NA Transportation Procurement · Reckitt</div>
+      <div class="card-location">📍 Greater Philadelphia, USA · 3yr 6mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>3rd degree</span>
+        <span>Direct role match for GoComet</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> PERFECT CONTACT — Transportation Procurement lead for NA. GoComet's GoProcure (RFQ automation, carrier comparison, contract management) is exactly what this role manages. #1 priority outreach.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Diego Distasi Coelho</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Head of Procurement – Logistics · Reckitt</div>
+      <div class="card-location">📍 São Paulo, Brazil · 2yr 2mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection · 1 recent post</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Head of Procurement for LOGISTICS specifically — ideal entry point for Brazil. GoComet RFQ + freight savings directly maps to his mandate. Brazil is accessible, Portuguese-speaking but responds well to English LinkedIn outreach.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Marcus Galvani</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Supply Chain Director · Reckitt Brazil</div>
+      <div class="card-location">📍 São Paulo, Brazil · 6yr 5mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> S&OP + planning + logistics director for Brazil. Long tenure = knows pain points well. GoComet's integrated planning-to-execution visibility = pitch around S&OP integration.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Ahmed Hassanein</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Regional SC Director – Egypt &amp; North Africa · Reckitt</div>
+      <div class="card-location">📍 Cairo, Egypt · 2yr 2mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree · High buyer intent</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Relatively new in role, growing market. Egypt/MENA freight = complex multi-modal. GoComet's port congestion + container tracking for Red Sea corridor disruptions = highly relevant.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Jaideep Nair</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Area Procurement Director · RB (UAE)</div>
+      <div class="card-location">📍 United Arab Emirates · 11yr 10mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>3 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> UAE-based = English-speaking, receptive. 11+ years = senior authority. GoComet's Middle East freight lanes + MENA carrier network intelligence.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Fanny Venereau</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Procurement Director – Africa, ME &amp; Pakistan · Reckitt</div>
+      <div class="card-location">📍 Dubai, UAE · 5yr in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>3 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Dubai-based, English-fluent, AMEP procurement. Wide geographic coverage = need for centralized freight visibility. 3 mutual connections = warm intro pathway.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Prasanna KVL</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Procurement Director – Health &amp; Hygiene, LATAM · Reckitt</div>
+      <div class="card-location">📍 São Paulo, Brazil · 1yr 7mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree · Premium</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> LATAM procurement for Health &amp; Hygiene BU. GoComet LATAM freight + savings dashboard. New-ish in role = open to proving value quickly.</div>
+    </div>
+
+    <!-- ── MODERATE REACH (Europe / Netherlands / Brazil) ── -->
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Bijju Padmanabhan</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">SVP – Group Head of Procurement · Reckitt</div>
+      <div class="card-location">📍 Amstelveen, Netherlands · 5yr 2mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>3 mutual connections · Follows your company</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> FOLLOWS YOUR COMPANY — this is gold. He's already aware of GoComet. SVP-level = final budget authority for global procurement. Approach after lower-level intel gathered. Netherlands = accessible.</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Meritxell Puig</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Head of Procurement Europe &amp; AU/NZ · Reckitt</div>
+      <div class="card-location">📍 Amsterdam, Netherlands · 1yr 1mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Covers both Europe AND ANZ procurement. Amsterdam-based = English-accessible. Broad mandate = GoComet multi-region freight visibility pitch (compare ANZ sea freight vs intra-EU road).</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Charlotte Soriano</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Global Procurement Director Indirect – Supply, Logistics, Real Estate &amp; HR · Reckitt</div>
+      <div class="card-location">📍 Netherlands · 1yr 5mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Logistics in her title! Global indirect procurement including logistics = direct GoComet territory. Netherlands-based = English responsive. Pitch freight procurement automation + savings.</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Bert Van-Wegen</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Logistics Director Europe · Reckitt</div>
+      <div class="card-location">📍 Rotterdam, Netherlands · 6mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> New in role (6 months) = building his stack. Rotterdam = Europe's freight hub. GoComet port congestion + sea freight visibility = immediate relevance. Approach with port/customs data angle.</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Marno van Houten</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Procurement Director · Reckitt (US-based)</div>
+      <div class="card-location">📍 United States · 3yr 6mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> US-based despite European name → easy reach. Procurement strategy + transformation focus. GoComet's procurement digitization + SAP integration (Reckitt is rolling out SAP globally) = timely.</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Axel Calvo González</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Head of Procurement Brazil &amp; South Cone · Reckitt</div>
+      <div class="card-location">📍 São Paulo, Brazil · 1yr 10mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Procurement head for Brazil + South Cone. GoComet cost reduction + negotiation analytics = strong pitch for a procurement head focused on "cost reduction projects."</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Alice Berneron</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Supply Chain Director Western Europe · Reckitt</div>
+      <div class="card-location">📍 France · 1yr 5mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> France = moderate. Western Europe SC director = large logistics footprint. Approach via LinkedIn (not cold call). GoComet's EU road freight + green logistics (Scope 3 emissions) = ESG angle works here.</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Beatriz Akemi Monteiro</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Regional Procurement Director – Gr. China, North Asia &amp; ASEAN · Reckitt</div>
+      <div class="card-location">📍 Bangkok, Thailand · 9mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>2 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Bangkok-based = English-responsive. Covers ASEAN + China from Thailand. GoComet's APAC multi-modal tracking + China export visibility = critical for her remit. New in role = opportunity.</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Shub Sharma</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Director Global Procurement – Raw Materials · Reckitt</div>
+      <div class="card-location">📍 Amsterdam · 9mo in role · 15yr 7mo in company</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree</span>
+        <span>3 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Raw materials procurement globally. GoComet's freight procurement for inbound raw material lanes + lead time benchmarking = relevant. 3 mutual connections = warm intro possible.</div>
+    </div>
+
+    <!-- ── HARD / AVOID ── -->
+
+    <div class="contact-card red p3-card" data-region="red">
+      <div class="card-top">
+        <div class="card-name">Andrew Bowers</div>
+        <div class="card-badge badge-red">🔴 HARD</div>
+      </div>
+      <div class="card-role">VP Supply Chain, North Europe · Reckitt</div>
+      <div class="card-location">📍 United Kingdom · 9mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p3">P3</span></span>
+        <span>2nd degree</span>
+        <span>UK cold call aversion</span>
+      </div>
+      <div class="card-pitch"><strong>Note:</strong> UK-based. Avoid cold outreach. If you must reach, use LinkedIn InMail only. Engage via mutual connections first.</div>
+    </div>
+
+    <div class="contact-card red p3-card" data-region="red">
+      <div class="card-top">
+        <div class="card-name">Sreedhar Senapathy</div>
+        <div class="card-badge badge-red">🔴 HARD</div>
+      </div>
+      <div class="card-role">Procurement Director – Global · Reckitt</div>
+      <div class="card-location">📍 Slough, UK · 7yr in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p3">P3</span></span>
+        <span>2nd degree</span>
+        <span>4 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Note:</strong> UK-based. 4 mutual connections = leverage those first for a warm intro. Don't cold call. If warmed up, strong target — global procurement director, long tenure.</div>
+    </div>
+
+    <div class="contact-card red p3-card" data-region="red">
+      <div class="card-top">
+        <div class="card-name">Phoebe Wang</div>
+        <div class="card-badge badge-red">🔴 HARD</div>
+      </div>
+      <div class="card-role">China Supply Chain Director · RB</div>
+      <div class="card-location">📍 Beijing, China · 11yr 5mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p3">P3</span></span>
+        <span>3rd degree</span>
+        <span>China = low cold-reach success</span>
+      </div>
+      <div class="card-pitch"><strong>Note:</strong> China-based. Cold outreach very difficult. Skip unless you have a Mandarin-speaking rep or warm intro from APAC connections.</div>
+    </div>
+
+    <div class="contact-card red p3-card" data-region="red">
+      <div class="card-top">
+        <div class="card-name">Syed Naveed Husain</div>
+        <div class="card-badge badge-red">🔴 HARD</div>
+      </div>
+      <div class="card-role">Manufacturing SC Director West Asia &amp; Export · Reckitt</div>
+      <div class="card-location">📍 Karachi, Pakistan · 5yr 4mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p3">P3</span></span>
+        <span>2nd degree</span>
+        <span>Active (19 hrs ago)</span>
+      </div>
+      <div class="card-pitch"><strong>Note:</strong> Pakistan-based. Active on LinkedIn. Manufacturing SC focus = less direct GoComet fit vs logistics/procurement roles. De-prioritize unless you have a Pakistan sales rep.</div>
+    </div>
+
+    <!-- ── C-SUITE / FINAL TARGETS ── -->
+
+    <div class="contact-card purple p2-card" data-region="purple">
+      <div class="card-top">
+        <div class="card-name">Harald Emberger</div>
+        <div class="card-badge badge-purple">🟣 C-SUITE</div>
+      </div>
+      <div class="card-role">Chief Supply Officer · Reckitt</div>
+      <div class="card-location">📍 Global HQ · In role since Jul 2024</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>Joined from Beiersdorf/Unilever/Mars</span>
+        <span>Overhaul mandate</span>
+      </div>
+      <div class="card-pitch"><strong>End goal:</strong> Responsible for ALL supply chain, procurement, H&amp;S. Launched new Supply org Jan 2025. He wants a data-driven, digitized supply chain. GoComet's AI-powered TMS = direct strategic fit. DO NOT cold contact — approach after building champion network below him.</div>
+    </div>
+
+    <div class="contact-card purple p2-card" data-region="purple">
+      <div class="card-top">
+        <div class="card-name">Bijju Padmanabhan</div>
+        <div class="card-badge badge-purple">🟣 C-SUITE</div>
+      </div>
+      <div class="card-role">SVP – Group Head of Procurement · Reckitt</div>
+      <div class="card-location">📍 Amstelveen, Netherlands · 5yr 2mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>FOLLOWS YOUR COMPANY</span>
+        <span>3 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>End goal:</strong> Global procurement head. Follows GoComet company page = highest buying signal in this entire list. Approach via regional team's success stories. Then request intro from mutual connections.</div>
+    </div>
+
+    <div class="contact-card yellow p2-card" data-region="yellow">
+      <div class="card-top">
+        <div class="card-name">Harshad Depala</div>
+        <div class="card-badge badge-yellow">🟡 MODERATE</div>
+      </div>
+      <div class="card-role">Global Procurement Finance Director · Reckitt</div>
+      <div class="card-location">📍 London, UK · 4yr 4mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>2nd degree · Premium</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Finance + procurement intersection = ROI-driven decisions. Pitch GoInvoice (freight invoice automation) + cost savings dashboards. Has budget visibility = valuable champion for cost-saving tools.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Khalid Aleem</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Supply Chain Director – Middle East · Reckitt</div>
+      <div class="card-location">📍 Saudi Arabia · 8mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>3 mutual connections</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> New in role = vendor-selection phase. Saudi Arabia = English business environment. MENA corridor visibility + port data = GoComet pitch. 3 mutual connections = warm intro pathway.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Sreenivas Rao</div>
+        <div class="card-badge badge-red">🔴 HARD</div>
+      </div>
+      <div class="card-role">Regional SC Director South Asia · Reckitt Benckiser</div>
+      <div class="card-location">📍 Mumbai, India · 17yr 11mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p2">P2</span></span>
+        <span>3rd degree</span>
+        <span>Very long tenure = deeply embedded</span>
+      </div>
+      <div class="card-pitch"><strong>Note:</strong> India-based but 3rd degree + 17+ years in same role = entrenched. May have very established vendor relationships. Approach through Sayantan Das (2nd degree, India procurement) as a warmer path.</div>
+    </div>
+
+    <div class="contact-card green p1-card" data-region="green">
+      <div class="card-top">
+        <div class="card-name">Luis Pilarte</div>
+        <div class="card-badge badge-green">🟢 EASY</div>
+      </div>
+      <div class="card-role">Supply Chain Director – Centro America &amp; Caribe · Mead Johnson</div>
+      <div class="card-location">📍 Dominican Republic · 3yr 4mo in role</div>
+      <div class="card-meta">
+        <span><span class="priority-ring p1">P1</span></span>
+        <span>2nd degree</span>
+        <span>1 mutual connection</span>
+      </div>
+      <div class="card-pitch"><strong>Pitch:</strong> Caribbean + Central America logistics = complex multi-modal, port-heavy. GoComet container tracking + port congestion = very relevant. Mead Johnson is being separated — new systems adoption likely.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ TAB: ORG CHART ═══ -->
+<div class="content section" id="orgchart">
+  <div class="section-title">GoComet Penetration Org Chart</div>
+  <div class="section-desc">Entry points at the bottom, influence path to the top. Start conversations at Tier 3–4, gather intelligence, then leverage for Tier 1–2.</div>
+
+  <div class="org-chart">
+
+    <div class="org-level-label">TIER 1 · C-SUITE (do not cold contact — build to this)</div>
+    <div class="org-level">
+      <div class="org-node purple-node">
+        <div class="node-title">🟣 CHIEF SUPPLY OFFICER</div>
+        <div class="node-name">Harald Emberger</div>
+        <div class="node-sub">E2E Supply, Procurement, H&S</div>
+      </div>
+      <div class="org-node purple-node">
+        <div class="node-title">🟣 SVP GLOBAL PROCUREMENT</div>
+        <div class="node-name">Bijju Padmanabhan</div>
+        <div class="node-sub">Follows GoComet page ⭐</div>
+      </div>
+    </div>
+
+    <div class="org-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
+
+    <div class="org-level-label">TIER 2 · REGIONAL VPs / HEADS (approach after intel)</div>
+    <div class="org-level">
+      <div class="org-node yellow-node">
+        <div class="node-title">🟡 VP SC North America</div>
+        <div class="node-name">Leighanne Eide</div>
+        <div class="node-sub">+ Matthew Addona</div>
+      </div>
+      <div class="org-node yellow-node">
+        <div class="node-title">🟡 VP SC North Europe</div>
+        <div class="node-name">Andrew Bowers</div>
+        <div class="node-sub">UK 🔴 warm intro needed</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Regional Dir Africa</div>
+        <div class="node-name">Divesh Makhan</div>
+        <div class="node-sub">6 mutual connections</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Regional Dir ANZ</div>
+        <div class="node-name">Nicholas de Bouillane</div>
+        <div class="node-sub">3 mutual connections</div>
+      </div>
+      <div class="org-node yellow-node">
+        <div class="node-title">🟡 Global Head Procurement</div>
+        <div class="node-name">Meritxell Puig</div>
+        <div class="node-sub">Europe + ANZ</div>
+      </div>
+    </div>
+
+    <div class="org-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
+
+    <div class="org-level-label">TIER 3 · DIRECTORS (primary outreach targets)</div>
+    <div class="org-level">
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Dir. Logistics Ops NA</div>
+        <div class="node-name">Brian James</div>
+        <div class="node-sub">Jefferson, GA · 🎯 Start here</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Dir. Customer SC</div>
+        <div class="node-name">Vir Outama</div>
+        <div class="node-sub">NY · OTIF champion angle</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 SC Dir eCommerce</div>
+        <div class="node-name">Ruben Desai</div>
+        <div class="node-sub">NY · 7yr tenure</div>
+      </div>
+      <div class="org-node yellow-node">
+        <div class="node-title">🟡 Logistics Dir. Europe</div>
+        <div class="node-name">Bert Van-Wegen</div>
+        <div class="node-sub">Rotterdam · New in role</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 SC Dir. Middle East</div>
+        <div class="node-name">Khalid Aleem</div>
+        <div class="node-sub">Saudi Arabia · 3 mutual</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 SC Dir. Brazil</div>
+        <div class="node-name">Marcus Galvani</div>
+        <div class="node-sub">São Paulo · 6yr tenure</div>
+      </div>
+    </div>
+
+    <div class="org-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│</div>
+
+    <div class="org-level-label">TIER 4 · PROCUREMENT HEADS (best intel sources — start bottom-up here)</div>
+    <div class="org-level">
+      <div class="org-node green-node">
+        <div class="node-title">🟢⭐ Head Transportation Proc. NA</div>
+        <div class="node-name">Tracy Leatherman</div>
+        <div class="node-sub">Philly · PERFECT FIT</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Head Proc. Logistics Brazil</div>
+        <div class="node-name">Diego Distasi Coelho</div>
+        <div class="node-sub">São Paulo · 1 recent post</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Head Proc. NA</div>
+        <div class="node-name">Elizabeth Kassem</div>
+        <div class="node-sub">NYC · 7mo in role</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Head Proc. Indirect Americas</div>
+        <div class="node-name">Paulo Eleuterio</div>
+        <div class="node-sub">Jersey City · 5yr tenure</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Head Proc. South Asia</div>
+        <div class="node-name">Sayantan Das</div>
+        <div class="node-sub">Gurgaon · 28yr in company</div>
+      </div>
+      <div class="org-node green-node">
+        <div class="node-title">🟢 Head Proc. China/N.Asia</div>
+        <div class="node-name">Kevin Han</div>
+        <div class="node-sub">Singapore · Active daily</div>
+      </div>
+      <div class="org-node yellow-node">
+        <div class="node-title">🟡 Global Proc. Dir Indirect</div>
+        <div class="node-name">Charlotte Soriano</div>
+        <div class="node-sub">Netherlands · Logistics role</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ TAB: STRATEGY ═══ -->
+<div class="content section" id="strategy">
+  <div class="section-title">GoComet × Reckitt: Strategic Fit &amp; Pitch Guide</div>
+  <div class="section-desc">Based on Reckitt's 2024 Annual Report, 2026 strategy update, and GoComet capabilities. Use these angles in your outreach.</div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <h3><div class="icon" style="background:rgba(61,127,255,0.15)">🔥</div> Reckitt's "Fuel for Growth" Program</h3>
+      <p>Reckitt is cutting <strong class="highlight">£450M in fixed costs by 2027</strong> through its Fuel for Growth initiative. Supply chain and procurement are primary levers.</p>
+      <ul style="margin-top:8px">
+        <li>GoComet pitch: <span class="highlight">direct cost reduction</span> via freight procurement automation</li>
+        <li>Quantify: "GoComet customers save avg 8–12% on freight spend through RFQ automation"</li>
+        <li>Angle for finance-adjacent contacts (Harshad Depala)</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3><div class="icon" style="background:rgba(0,201,142,0.15)">🏭</div> New Supply Organisation (Jan 2025)</h3>
+      <p>Harald Emberger launched a <span class="highlight">redesigned Supply org</span> in January 2025. New teams = new vendor decisions, new tool evaluations.</p>
+      <ul style="margin-top:8px">
+        <li>New org = procurement processes being re-evaluated right now</li>
+        <li>Contacts new in role (Elizabeth Kassem 7mo, Bert Van-Wegen 6mo) are <span class="highlight">actively building their stacks</span></li>
+        <li>Timing: 2025–2026 = perfect window</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3><div class="icon" style="background:rgba(155,89,255,0.15)">🤖</div> SAP Global Rollout + AI Procurement</h3>
+      <p>Reckitt is doing a <span class="highlight">group-wide SAP implementation</span> and explicitly investing in AI for procurement and supply chain.</p>
+      <ul style="margin-top:8px">
+        <li>GoComet integrates with SAP (ECC, HANA, TMS) — lead with this</li>
+        <li>Position GoComet as the <span class="highlight">logistics intelligence layer</span> above SAP</li>
+        <li>Reckitt Focus On: Digital Science event = May 14, 2026 — engage around this</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3><div class="icon" style="background:rgba(245,197,66,0.15)">🌍</div> US Supply Chain Localization</h3>
+      <p>Reckitt is building a <span class="highlight">new OTC factory in Wilson, NC</span> and localizing NA supply chain. More domestic lanes = new transportation management needs.</p>
+      <ul style="margin-top:8px">
+        <li>Pitch Tracy Leatherman + Brian James: domestic transportation procurement + tracking</li>
+        <li>"As you onboard new domestic lanes, GoComet can centralize carrier management"</li>
+        <li>Opportunity for US trucking RFQ automation on top of existing ocean freight</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3><div class="icon" style="background:rgba(0,201,142,0.15)">🌱</div> Green Logistics / Scope 3 ESG Target</h3>
+      <p>Reckitt targets <span class="highlight">50% Scope 3 emissions reduction by 2030</span>. Outbound logistics = ~10% of Scope 3.</p>
+      <ul style="margin-top:8px">
+        <li>GoComet tracks freight carbon emissions → ESG reporting</li>
+        <li>Pitch angle for Europe (Alice Berneron, Meritxell Puig): carrier emissions benchmarking</li>
+        <li>"Help Reckitt measure and reduce freight carbon per shipment"</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3><div class="icon" style="background:rgba(224,85,85,0.15)">📦</div> Mead Johnson Separation</h3>
+      <p>Reckitt is <span class="highlight">separating Mead Johnson Nutrition (IFCN)</span> as a standalone business in 2025.</p>
+      <ul style="margin-top:8px">
+        <li>Separation = new IT/logistics systems for the standalone entity</li>
+        <li>Target MJN-specific contacts (Luis Pilarte, Zepeda Carlos, David Hoefling)</li>
+        <li>Pitch: "As MJN builds its independent supply chain, GoComet can be your freight platform from day one"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px">Pitch Matrix by Role Type</div>
+  <div class="section-desc">What to lead with for each persona you encounter.</div>
+
+  <div class="org-chart" style="padding: 0; overflow-x: auto;">
+    <table class="pitch-table">
+      <thead>
+        <tr>
+          <th>Persona</th>
+          <th>Primary Pain Point</th>
+          <th>GoComet Module to Lead With</th>
+          <th>Key Metric to Pitch</th>
+          <th>Examples</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Head of Transportation Procurement</strong></td>
+          <td>Manual RFQ process, limited carrier comparison, no audit trail</td>
+          <td>GoProcure – Freight RFQ Automation</td>
+          <td>10x faster RFQs, 8–12% freight savings</td>
+          <td>Tracy Leatherman, Diego Coelho</td>
+        </tr>
+        <tr>
+          <td><strong>Logistics / SC Director</strong></td>
+          <td>Poor shipment visibility, late delivery alerts, detention &amp; demurrage charges</td>
+          <td>GoTrack – Multimodal Real-Time Visibility</td>
+          <td>Reduced D&amp;D by 20–30%, OTIF improvement</td>
+          <td>Brian James, Bert Van-Wegen, Khalid Aleem</td>
+        </tr>
+        <tr>
+          <td><strong>VP / Regional SC Director</strong></td>
+          <td>Cross-region visibility gaps, carrier performance inconsistency</td>
+          <td>Unified Dashboard + Carrier Scorecards</td>
+          <td>Single pane of glass for global freight</td>
+          <td>Leighanne Eide, Divesh Makhan, Nicholas de Bouillane</td>
+        </tr>
+        <tr>
+          <td><strong>Procurement Finance Director</strong></td>
+          <td>Invoice discrepancies, manual audit process, cost leakage</td>
+          <td>GoInvoice – Automated Invoice Reconciliation</td>
+          <td>100% invoice accuracy, reduced overpayments</td>
+          <td>Harshad Depala, Amrut Malik</td>
+        </tr>
+        <tr>
+          <td><strong>Global / Group Procurement Head</strong></td>
+          <td>Fragmented procurement across regions, no benchmark data</td>
+          <td>GoComet Platform – Global Freight Intelligence</td>
+          <td>Centralized procurement, freight index, market intel</td>
+          <td>Bijju Padmanabhan, Meritxell Puig</td>
+        </tr>
+        <tr>
+          <td><strong>eCommerce SC Director</strong></td>
+          <td>Speed of last-mile, carrier reliability for fast-moving SKUs</td>
+          <td>GoTrack + Predictive ETA + Carrier Performance</td>
+          <td>OTIF compliance, proactive exception management</td>
+          <td>Ruben Desai</td>
+        </tr>
+        <tr>
+          <td><strong>CSO / C-Suite</strong></td>
+          <td>Supply chain digitization ROI, cost + sustainability targets</td>
+          <td>Full Platform Story + ROI Case Study</td>
+          <td>£Xm freight savings, Scope 3 reduction, OTIF %</td>
+          <td>Harald Emberger (end goal)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ TAB: SEQUENCE ═══ -->
+<div class="content section" id="sequence">
+  <div class="section-title">Bottom-Up Outreach Sequence</div>
+  <div class="section-desc">Follow this order. Each step gives you intel and credibility to move to the next tier.</div>
+
+  <div style="max-width: 720px;">
+
+    <div class="seq-step">
+      <div class="seq-num">1</div>
+      <div class="seq-content">
+        <h4>🟢 Week 1–2: Engage active LinkedIn contacts with recent posts</h4>
+        <p>Like, comment on posts from: <strong>Diego Distasi Coelho, Divesh Makhan, Amanda Baila, Lori Laing</strong>. Build warm presence before InMail. Find shared interests from their posts. Do not pitch yet.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">2</div>
+      <div class="seq-content">
+        <h4>🎯 Week 2–3: First direct outreach — Tracy Leatherman (NA Transportation Procurement)</h4>
+        <p>She is the single most precise contact. Her role IS freight procurement. Lead with: "Reckitt is onshoring supply chain — as you manage more domestic carrier lanes, GoComet can automate RFQs and track performance." Short, specific, no fluff.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">3</div>
+      <div class="seq-content">
+        <h4>🎯 Week 3–4: Second outreach wave — Logistics Ops &amp; Customer SC (US)</h4>
+        <p>Contact <strong>Brian James</strong> (Logistics Ops, Georgia) + <strong>Vir Outama</strong> (Customer SC, NY). Pitch D&amp;D reduction and OTIF improvement. These are operational pain points they deal with daily. Use Brian's feedback to refine pitch.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">4</div>
+      <div class="seq-content">
+        <h4>🟢 Week 4–5: India + UAE + SA outreach</h4>
+        <p>Contact <strong>Sayantan Das</strong> (India), <strong>Jaideep Nair</strong> (UAE), <strong>Fanny Venereau</strong> (Dubai), <strong>Khalid Aleem</strong> (Saudi). GoComet is India-origin — use as credibility with Sayantan. Mention Red Sea disruptions for MENA contacts.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">5</div>
+      <div class="seq-content">
+        <h4>🟡 Week 5–6: Brazil + LATAM cluster</h4>
+        <p>Contact <strong>Diego Distasi Coelho + Marcus Galvani + Prasanna KVL + Axel Calvo González</strong>. Brazil has a strong logistics pain point cluster. Use LATAM freight index data in outreach. Note: respond well to LinkedIn InMail in Portuguese or English.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">6</div>
+      <div class="seq-content">
+        <h4>🟡 Week 6–7: ANZ + Singapore</h4>
+        <p>Contact <strong>Nicholas de Bouillane</strong> (ANZ) + <strong>Kevin Han</strong> (Singapore/Greater China). Kevin is active daily on LinkedIn. ANZ = long sea freight lanes from Asia. Pitch: Asia-origin container tracking + POD alerts.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">7</div>
+      <div class="seq-content">
+        <h4>🟡 Week 7–8: Europe (Netherlands-first)</h4>
+        <p>Contact <strong>Charlotte Soriano + Bert Van-Wegen + Meritxell Puig</strong>. All Netherlands-based = English-accessible. Lead with EU green logistics + carbon emissions angle. Do NOT cold call. InMail only.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">8</div>
+      <div class="seq-content">
+        <h4>⭐ Week 8–10: Leverage intel to approach Bijju Padmanabhan</h4>
+        <p>He FOLLOWS GoComet on LinkedIn. By now you have intel from 10+ contacts. Approach with a proof-of-concept offer: "We're working with your NA and APAC teams — would love to show you a unified view across regions." Reference the Fuel for Growth program explicitly.</p>
+      </div>
+    </div>
+
+    <div class="seq-step">
+      <div class="seq-num">9</div>
+      <div class="seq-content">
+        <h4>🟣 Week 10+: Champion-led intro to Harald Emberger (CSO)</h4>
+        <p>By this point you should have 2–3 internal champions. Ask one of them (ideally Leighanne Eide or Bijju Padmanabhan) for an intro to Harald. Frame GoComet as the <strong>logistics intelligence layer</strong> for Reckitt's Supply transformation agenda. Align to his "new Supply organisation" launch narrative.</p>
+      </div>
+    </div>
+
+    <div style="background: rgba(0,201,142,0.07); border: 1px solid rgba(0,201,142,0.25); border-radius: 10px; padding: 20px; margin-top: 24px;">
+      <h3 style="font-size:14px; margin-bottom:12px; color: var(--green)">🔑 Intelligence Questions to Ask at Each Step</h3>
+      <ul style="font-size:12px; color: var(--muted); padding-left: 16px; line-height: 2;">
+        <li>What TMS or visibility tool are you currently using (if any)?</li>
+        <li>How do you currently manage freight RFQs — manual, Excel, or a platform?</li>
+        <li>Are you involved in the SAP implementation rollout for supply chain?</li>
+        <li>Who else on your team is involved in freight procurement decisions?</li>
+        <li>What's your biggest pain: cost, visibility, or invoice accuracy?</li>
+        <li>Is the Fuel for Growth program creating pressure to cut logistics costs specifically?</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function filterCards(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
+  btn.classList.add('active-filter');
+  
+  const cards = document.querySelectorAll('.contact-card');
+  cards.forEach(card => {
+    if (type === 'all') {
+      card.style.display = '';
+    } else if (type === 'p1') {
+      card.style.display = card.classList.contains('p1-card') ? '' : 'none';
+    } else {
+      card.style.display = card.dataset.region === type ? '' : 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
